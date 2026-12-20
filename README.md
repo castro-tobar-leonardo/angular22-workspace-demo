@@ -51,6 +51,9 @@ npx ng serve
 ```bash
 npx ng build
 ```
+```bash
+npx ng test
+```
 
 ## Notas y alcance comercial
 
