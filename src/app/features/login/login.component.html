@@ -1,4 +1,10 @@
 <main class="login-page">
+  @if (sessionExpired()) {
+    <div class="session-expired-popup" role="alert">
+      Sesión expirada, por favor autenticar
+    </div>
+  }
+
   <section class="login-card" aria-labelledby="login-title">
     <header class="login-header">
       <p class="eyebrow">Workspace Console</p>

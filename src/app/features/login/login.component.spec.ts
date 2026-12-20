@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Subject, throwError } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { LoginResponse } from '../../core/auth/auth.models';
@@ -10,6 +10,9 @@ describe('LoginComponent', () => {
   let component: LoginComponent;
   let login: ReturnType<typeof vi.fn>;
   let navigate: ReturnType<typeof vi.fn>;
+  let accessToken: ReturnType<typeof vi.fn>;
+  let restoreSession: ReturnType<typeof vi.fn>;
+  let expired: boolean;
 
   const response: LoginResponse = {
     accessToken: 'test-token',
@@ -23,22 +26,56 @@ describe('LoginComponent', () => {
   beforeEach(async () => {
     login = vi.fn();
     navigate = vi.fn().mockResolvedValue(true);
+    accessToken = vi.fn().mockReturnValue(null);
+    restoreSession = vi.fn();
+    expired = false;
 
     await TestBed.configureTestingModule({
       imports: [LoginComponent],
       providers: [
         {
           provide: AuthService,
-          useValue: { login },
+          useValue: { login, accessToken, restoreSession },
         },
         {
           provide: Router,
           useValue: { navigate },
         },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              queryParamMap: {
+                get: (key: string) => (key === 'expired' && expired ? 'true' : null),
+              },
+            },
+          },
+        },
       ],
     }).compileComponents();
 
     component = TestBed.createComponent(LoginComponent).componentInstance;
+  });
+
+  it('should restore the session and redirect to workspace when a token exists', () => {
+    accessToken.mockReturnValue('stored-token');
+
+    component.ngOnInit();
+
+    expect(restoreSession).toHaveBeenCalledOnce();
+    expect(navigate).toHaveBeenCalledWith(['/workspace']);
+  });
+
+  it('should show a temporary session expired popup', () => {
+    vi.useFakeTimers();
+    expired = true;
+
+    component.ngOnInit();
+
+    expect(component.sessionExpired()).toBe(true);
+    vi.advanceTimersByTime(4000);
+    expect(component.sessionExpired()).toBe(false);
+    vi.useRealTimers();
   });
 
   it('should not submit an invalid form', () => {

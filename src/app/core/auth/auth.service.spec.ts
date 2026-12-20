@@ -22,6 +22,7 @@ describe('AuthService', () => {
   };
 
   beforeEach(() => {
+    sessionStorage.clear();
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
@@ -60,6 +61,9 @@ describe('AuthService', () => {
     expect(service.accessToken()).toBe(response.accessToken);
     expect(service.user()).toEqual(response.user);
     expect(service.isAuthenticated()).toBe(true);
+    expect(sessionStorage.getItem('auth.accessToken')).toBe(
+      response.accessToken,
+    );
   });
 
   it('should clear the access token and user', () => {
@@ -71,5 +75,15 @@ describe('AuthService', () => {
     expect(service.accessToken()).toBeNull();
     expect(service.user()).toBeNull();
     expect(service.isAuthenticated()).toBe(false);
+    expect(sessionStorage.getItem('auth.accessToken')).toBeNull();
+  });
+
+  it('should restore the access token from session storage', () => {
+    sessionStorage.setItem('auth.accessToken', response.accessToken);
+
+    service.restoreSession();
+
+    expect(service.accessToken()).toBe(response.accessToken);
+    expect(service.isAuthenticated()).toBe(true);
   });
 });

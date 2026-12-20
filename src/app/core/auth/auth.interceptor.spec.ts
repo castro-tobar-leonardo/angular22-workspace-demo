@@ -84,6 +84,8 @@ describe('authInterceptor', () => {
     ).rejects.toBe(error);
 
     expect(clearSession).toHaveBeenCalledOnce();
-    expect(navigate).toHaveBeenCalledWith(['/login']);
+    expect(navigate).toHaveBeenCalledWith(['/login'], {
+      queryParams: { expired: 'true' },
+    });
   });
 });
