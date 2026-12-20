@@ -75,13 +75,13 @@
         <tbody>
           @for (item of filteredItems(); track item.id) {
             <tr>
-              <td>{{ item.title }}</td>
-              <td>
+              <td data-label="Título">{{ item.title }}</td>
+              <td data-label="Estado">
                 <span class="badge" [attr.data-status]="item.status">{{ item.status }}</span>
               </td>
-              <td>{{ item.updatedAt }}</td>
-              <td class="actions-col">
-                <button type="button" class="btn-link" (click)="startEdit(item)">Editar</button>
+              <td data-label="Actualizado">{{ item.updatedAt }}</td>
+              <td class="actions-col" data-label="Acciones">
+                <button type="button" class="btn-secondary" (click)="startEdit(item)">Editar</button>
                 <button type="button" class="btn-danger" (click)="deleteItem(item.id)">Eliminar</button>
               </td>
             </tr>
