@@ -1,0 +1,93 @@
+<div class="workspace-shell">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">NestJS Integration</p>
+      <h1>Workspace</h1>
+    </div>
+
+    <div class="session-box">
+      @if (user(); as currentUser) {
+        <span class="user-email">{{ currentUser.email }}</span>
+      }
+      <button type="button" class="btn-secondary" (click)="logout()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Buscar por título..."
+      [value]="search()"
+      (input)="onSearchInput($event)"
+    />
+
+    <select class="status-select" [value]="statusFilter()" (change)="onStatusChange($event)">
+      <option value="all">Todos los estados</option>
+      <option value="draft">Draft</option>
+      <option value="active">Active</option>
+      <option value="archived">Archived</option>
+    </select>
+
+    <button type="button" class="btn-secondary" (click)="loadItems()" [disabled]="loading()">
+      Recargar
+    </button>
+  </section>
+
+  <form class="editor-form" [formGroup]="form" (ngSubmit)="saveItem()">
+    <input
+      type="text"
+      formControlName="title"
+      placeholder="Título del registro..."
+    />
+    <select formControlName="status">
+      <option value="draft">Draft</option>
+      <option value="active">Active</option>
+      <option value="archived">Archived</option>
+    </select>
+    <button type="submit" class="btn-primary" [disabled]="saving()">
+      {{ editingId() ? 'Actualizar' : 'Agregar' }}
+    </button>
+    @if (editingId()) {
+      <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancelar</button>
+    }
+  </form>
+
+  @if (errorMessage()) {
+    <div class="alert-error" role="alert">{{ errorMessage() }}</div>
+  }
+
+  @if (loading()) {
+    <p class="state-text">Cargando registros...</p>
+  } @else if (filteredItems().length === 0) {
+    <p class="state-text">Sin registros para mostrar.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Estado</th>
+            <th>Actualizado</th>
+            <th class="actions-col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of filteredItems(); track item.id) {
+            <tr>
+              <td>{{ item.title }}</td>
+              <td>
+                <span class="badge" [attr.data-status]="item.status">{{ item.status }}</span>
+              </td>
+              <td>{{ item.updatedAt }}</td>
+              <td class="actions-col">
+                <button type="button" class="btn-link" (click)="startEdit(item)">Editar</button>
+                <button type="button" class="btn-danger" (click)="deleteItem(item.id)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

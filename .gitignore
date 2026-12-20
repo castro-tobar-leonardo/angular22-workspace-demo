@@ -1,5 +1,3 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
 # Compiled output
 /dist
 /tmp
@@ -8,8 +6,11 @@
 
 # Node
 /node_modules
-npm-debug.log
-yarn-error.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
 
 # IDEs and editors
 .idea/
@@ -29,15 +30,20 @@ yarn-error.log
 !.vscode/mcp.json
 .history/*
 
-# Miscellaneous
+# Angular & test artifacts
 /.angular/cache
 .sass-cache/
 /connect.lock
 /coverage
+/test-results/
+/playwright-report/
 /libpeerconnection.log
 testem.log
 /typings
 __screenshots__/
+
+# Optional local-only environment overrides (keep tracked environment*.ts files)
+src/environments/*.local.ts
 
 # System files
 .DS_Store

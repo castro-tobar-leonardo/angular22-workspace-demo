@@ -1,0 +1,159 @@
+.workspace-shell {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  display: grid;
+  gap: 1.25rem;
+  color: #e8ecf3;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  .eyebrow {
+    margin: 0;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8fa2c7;
+  }
+
+  h1 {
+    margin: 0.15rem 0 0;
+    font-size: 1.6rem;
+  }
+}
+
+.session-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  .user-email {
+    font-size: 0.875rem;
+    color: #9aa5b8;
+  }
+}
+
+.toolbar,
+.editor-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+
+  input,
+  select {
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid #343b4a;
+    background: #12151c;
+    color: inherit;
+    font: inherit;
+  }
+
+  .search-input,
+  input[formControlName='title'] {
+    flex: 1 1 16rem;
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #2a2f3a;
+  border-radius: 0.75rem;
+  background: #12151c;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #222733;
+  }
+
+  th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #9aa5b8;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+.actions-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  background: #232a3a;
+
+  &[data-status='active'] {
+    background: rgba(52, 211, 153, 0.16);
+    color: #6ee7b7;
+  }
+
+  &[data-status='archived'] {
+    background: rgba(148, 163, 184, 0.16);
+    color: #cbd5e1;
+  }
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-link,
+.btn-danger {
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #4f7ef7;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #1a1f2b;
+  border-color: #343b4a;
+  color: #e8ecf3;
+}
+
+.btn-link {
+  background: transparent;
+  color: #7aa2ff;
+}
+
+.btn-danger {
+  background: transparent;
+  color: #f28b82;
+}
+
+.alert-error {
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.5rem;
+  background: rgba(242, 139, 130, 0.12);
+  border: 1px solid rgba(242, 139, 130, 0.4);
+  color: #f6aea8;
+}
+
+.state-text {
+  color: #9aa5b8;
+}

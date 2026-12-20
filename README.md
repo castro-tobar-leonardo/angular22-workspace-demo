@@ -1,59 +1,61 @@
-# AngularWorkspaceConsole
+# Angular Workspace Console (Demo)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Aplicación *standalone* en Angular 22 demo, diseñada para integrarse con un backend NestJS (JWT + CRUD de workspace) y ejecutarse de forma autónoma en local mediante MSW (*Mock Service Worker*).
 
-## Development server
+## Stack y arquitectura
 
-To start a local development server, run:
+- **Frontend:** Angular 22 (*Standalone components*, `OnPush`, *Reactive Forms*, `inject()`, `APP_CONFIG` token).
+- **Estado y auth:** *Signals* en memoria (`AuthService` y estado de UI). Guardar el JWT en *signals* (y no en `localStorage`) reduce exposición ante XSS en demos y evita sincronización manual de suscripciones.
+- **Mocking:** MSW (`src/mocks/handlers.ts`) para probar login y CRUD sin levantar NestJS.
+- **Estructura:**
+  - `core`: auth, interceptor, *config token*.
+  - `features`: login, workspace.
+  - `shared`: componentes y utilidades compartidas.
 
-```bash
-ng serve
+## Configuración de entorno
+
+Se incluyen archivos de entorno para dejar claro el contrato de URLs y *flags* sin exponer secretos.
+
+### `src/environments/environment.development.ts`
+
+```ts
+export const environment = {
+  production: false,
+  enableMocks: true,
+  apiBaseUrl: 'http://localhost:3000/api',
+};
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### `src/environments/environment.ts` (base / producción)
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```ts
+export const environment = {
+  production: true,
+  enableMocks: false,
+  apiBaseUrl: 'https://REPLACE_WITH_PRODUCTION_API_URL/api',
+};
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Instalación y ejecución
 
 ```bash
-ng generate --help
+npm install
+npx ng serve
 ```
 
-## Building
+- **Modo mock (por defecto en desarrollo):** `enableMocks: true` activa MSW antes del *bootstrap* para interceptar `auth/login` y `workspace/items` (alineando el prefijo `/api` con `HttpClient`).
+- **Modo backend real:** cambia `enableMocks: false` y apunta `apiBaseUrl` a tu instancia de NestJS con CORS habilitado.
 
-To build the project run:
+## Verificación y calidad
 
 ```bash
-ng build
+npx ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+> Añade aquí los comandos de pruebas unitarias y *e2e* cuando estén cerrados, además de un GIF o captura del flujo **Login → Workspace**.
 
-## Running unit tests
+## Notas y alcance comercial
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Contrato y limitaciones:** los DTOs actuales son base de demostración; al conectar el NestJS definitivo conviene revisar nombres de campos, refresco de sesión y manejo global de errores (`401`/`403`/`500`).
+- **Cubierto en el repositorio:** arquitectura frontend, interceptor `Bearer` y *mocks* con MSW.
+- **Pendiente para despliegue:** variables de entorno en CI/CD o configuración en *runtime*.
