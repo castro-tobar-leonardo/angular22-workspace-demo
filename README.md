@@ -52,8 +52,6 @@ npx ng serve
 npx ng build
 ```
 
-> Añade aquí los comandos de pruebas unitarias y *e2e* cuando estén cerrados, además de un GIF o captura del flujo **Login → Workspace**.
-
 ## Notas y alcance comercial
 
 - **Contrato y limitaciones:** los DTOs actuales son base de demostración; al conectar el NestJS definitivo conviene revisar nombres de campos, refresco de sesión y manejo global de errores (`401`/`403`/`500`).
