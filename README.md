@@ -1,20 +1,20 @@
 # Angular Workspace Console (Demo)
 
-Aplicación *standalone* en Angular 22 demo, diseñada para integrarse con un backend NestJS (JWT + CRUD de workspace) y ejecutarse de forma autónoma en local mediante MSW (*Mock Service Worker*).
+Standalone Angular 22 demo application designed to integrate with a NestJS backend (JWT + workspace CRUD) and run autonomously locally using MSW (Mock Service Worker).
 
-## Stack y arquitectura
+## Stack and Architecture
 
-- **Frontend:** Angular 22 (*Standalone components*, `OnPush`, *Reactive Forms*, `inject()`, `APP_CONFIG` token).
-- **Estado y auth:** *Signals* en memoria (`AuthService` y estado de UI). Guardar el JWT en *signals* (y no en `localStorage`) reduce exposición ante XSS en demos y evita sincronización manual de suscripciones.
-- **Mocking:** MSW (`src/mocks/handlers.ts`) para probar login y CRUD sin levantar NestJS.
-- **Estructura:**
-  - `core`: auth, interceptor, *config token*.
+- **Frontend:** Angular 22 (Standalone components, `OnPush`, Reactive Forms, `inject()`, `APP_CONFIG` token).
+- **State and auth:** In-memory Signals (`AuthService` and UI state). Storing the JWT in signals (rather than `localStorage`) reduces XSS exposure in demos and avoids manual subscription synchronization.
+- **Mocking:** MSW (`src/mocks/handlers.ts`) to test login and CRUD flows without running NestJS.
+- **Structure:**
+  - `core`: auth, interceptor, config token.
   - `features`: login, workspace.
-  - `shared`: componentes y utilidades compartidas.
+  - `shared`: shared components and utilities.
 
-## Configuración de entorno
+## Environment Configuration
 
-Se incluyen archivos de entorno para dejar claro el contrato de URLs y *flags* sin exponer secretos.
+Environment files are included to make the URL contract and flags explicit without exposing secrets.
 
 ### `src/environments/environment.development.ts`
 
@@ -26,7 +26,7 @@ export const environment = {
 };
 ```
 
-### `src/environments/environment.ts` (base / producción)
+### `src/environments/environment.ts` (base / production)
 
 ```ts
 export const environment = {
@@ -36,27 +36,28 @@ export const environment = {
 };
 ```
 
-## Instalación y ejecución
+## Installation and Execution
 
 ```bash
 npm install
 npx ng serve
 ```
 
-- **Modo mock (por defecto en desarrollo):** `enableMocks: true` activa MSW antes del *bootstrap* para interceptar `auth/login` y `workspace/items` (alineando el prefijo `/api` con `HttpClient`).
-- **Modo backend real:** cambia `enableMocks: false` y apunta `apiBaseUrl` a tu instancia de NestJS con CORS habilitado.
+- **Mock mode (default in development):** `enableMocks: true` activates MSW before bootstrap to intercept `auth/login` and `workspace/items` (aligning the `/api` prefix with `HttpClient`).
+- **Real backend mode:** set `enableMocks: false` and point `apiBaseUrl` to your NestJS instance with CORS enabled.
 
-## Verificación y calidad
+## Verification and Quality
 
 ```bash
 npx ng build
 ```
+
 ```bash
 npx ng test
 ```
 
-## Notas y alcance comercial
+## Notes and Commercial Scope
 
-- **Contrato y limitaciones:** los DTOs actuales son base de demostración; al conectar el NestJS definitivo conviene revisar nombres de campos, refresco de sesión y manejo global de errores (`401`/`403`/`500`).
-- **Cubierto en el repositorio:** arquitectura frontend, interceptor `Bearer` y *mocks* con MSW.
-- **Pendiente para despliegue:** variables de entorno en CI/CD o configuración en *runtime*.
+- **Contract and limitations:** current DTOs are a demo baseline; when connecting to the final NestJS backend, review field names, session refresh, and global error handling (`401`/`403`/`500`).
+- **Covered in the repository:** frontend architecture, `Bearer` interceptor, and MSW mocks.
+- **Pending for deployment:** CI/CD environment variables or runtime configuration.
