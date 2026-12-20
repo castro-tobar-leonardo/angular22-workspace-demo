@@ -1,0 +1,24 @@
+<nav class="navbar" aria-label="Navegación principal">
+  <a class="brand" routerLink="/login">Angular-Workspace-Demo</a>
+
+  <ul class="nav-list">
+    <li>
+      <a
+        routerLink="/about"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        about
+      </a>
+    </li>
+    <li>
+      <a
+        routerLink="/workspace"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        workspace
+      </a>
+    </li>
+  </ul>
+</nav>

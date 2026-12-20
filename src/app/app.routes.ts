@@ -13,6 +13,11 @@ export const routes: Routes = [
       import('./features/login/login.component').then((m) => m.LoginComponent),
   },
   {
+    path: 'about',
+    loadComponent: () =>
+      import('./features/about/about.component').then((m) => m.AboutComponent),
+  },
+  {
     path: 'workspace',
     canActivate: [authGuard],
     loadComponent: () =>

@@ -1,0 +1,24 @@
+.about-page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+  color: #e8ecf3;
+
+  .eyebrow {
+    margin: 0 0 0.35rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8fa2c7;
+  }
+
+  h1 {
+    margin: 0 0 1.25rem;
+    font-size: 2rem;
+  }
+
+  p {
+    line-height: 1.7;
+    color: #9aa5b8;
+  }
+}
